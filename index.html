@@ -203,8 +203,8 @@
 
   <section class="card thanks" id="thanks" aria-live="polite">
     <div class="big">🎄</div>
-    <h2>Obrigado!</h2>
-    <p>A tua resposta foi enviada. Vamos usar a tua opinião para preparar um Natal ainda melhor.</p>
+    <h2 id="thanksTitle">Obrigado!</h2>
+    <p id="thanksText">A tua resposta foi enviada. Vamos usar a tua opinião para preparar um Natal ainda melhor.</p>
     <p id="fotosOk"></p>
   </section>
 
@@ -214,6 +214,21 @@
 <script>
   // URL da app Web do Google Apps Script (Implementar > App Web)
   const API_URL = 'https://script.google.com/macros/s/AKfycbwr4bNLACTnylFI2lcCHwKBy1aC2R6zirezUMSw5MDnl6wH5KzlBfGE9D0ejyG0PJYJfA/exec';
+
+  // Uma resposta por navegador: guarda um código aleatório (não identifica a pessoa)
+  const DONE_KEY = 'natal2026_respondido', TOKEN_KEY = 'natal2026_token';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  let token = store(TOKEN_KEY);
+  if (!token) { token = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2); store(TOKEN_KEY, token); }
+  function showThanks(already) {
+    document.getElementById('f').style.display = 'none';
+    if (already) {
+      document.getElementById('thanksTitle').textContent = 'Já respondeste!';
+      document.getElementById('thanksText').textContent = 'Obrigado pela tua opinião. Só é possível responder uma vez.';
+    }
+    document.getElementById('thanks').style.display = 'block';
+  }
+  if (store(DONE_KEY)) showThanks(true);
 
   const LABELS = ['Sem resposta','Não gostei','Podia ser melhor','Razoável','Gostei','Adorei'];
   const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
@@ -291,12 +306,14 @@
     const data = {
       geografia, estrela: fd.get('estrela') || '',
       prenda: ratings.prenda, comida: ratings.comida, dinamicas: ratings.dinamicas, local: ratings.local,
-      comentario: (fd.get('comentario') || '').trim(), fotos: files
+      comentario: (fd.get('comentario') || '').trim(), fotos: files, token
     };
     try {
       const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
       const j = await r.json();
+      if (!j.ok && j.error === 'duplicado') { store(DONE_KEY, '1'); showThanks(true); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       if (!j.ok) throw new Error(j.error || 'erro');
+      store(DONE_KEY, '1');
       e.target.style.display = 'none';
       document.getElementById('fotosOk').textContent = files.length ? (files.length === 1 ? 'Recebemos a tua foto. 📸' : 'Recebemos as tuas ' + files.length + ' fotos. 📸') : '';
       document.getElementById('thanks').style.display = 'block';
