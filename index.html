@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evento de Natal Tlantic — Diz-nos o que achaste</title>
+<meta name="description" content="Formulário anónimo de feedback do evento de Natal 2026 da Tlantic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#19365F; --deep:#0E1F3A; --deep2:#122B4F; --blue:#0361E9; --sky:#299DF3; --dot:#29AFF3;
+    --purple:#8155FF; --pink:#DA0F54; --orange:#FF9B38; --green:#3ED828;
+    --text:#EAF1FB; --muted:#A9B8CF; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+    --grad:linear-gradient(90deg,#8155FF,#DA0F54 35%,#FF9B38 68%,#3ED828);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Montserrat,Arial,sans-serif; color:var(--text); min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(41,157,243,.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(129,85,255,.14), transparent 60%),
+      linear-gradient(160deg,var(--deep2),var(--deep) 60%);
+    background-color:var(--deep);
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.35;
+    background-image:radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.5px);
+    background-size:46px 46px;
+  }
+  body::after{content:""; position:fixed; left:0; right:0; bottom:0; height:6px; background:var(--grad); z-index:5}
+  .wrap{position:relative; max-width:980px; margin:0 auto; padding:56px 20px 80px}
+  header{display:grid; grid-template-columns:1fr 220px; gap:32px; align-items:center; margin-bottom:40px}
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--sky); margin:0 0 14px}
+  h1{font-family:"Playfair Display",Georgia,serif; font-size:44px; line-height:1.12; margin:0 0 18px; color:#fff}
+  .lead{font-size:16px; line-height:1.65; color:var(--muted); margin:0 0 8px; max-width:560px}
+  .lead strong{color:#fff}
+  .tree{width:100%; height:auto; filter:drop-shadow(0 10px 40px rgba(41,157,243,.35))}
+
+  form{display:grid; gap:18px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px 18px 18px 4px; padding:24px 24px 26px; backdrop-filter:blur(4px)}
+  .q{display:flex; align-items:center; gap:10px; margin:0 0 6px; font-size:18px; font-weight:700; color:#fff}
+  .q .ico{font-size:20px}
+  .req{color:var(--orange); font-weight:800}
+  .hint{margin:0 0 16px; font-size:14px; line-height:1.55; color:var(--muted)}
+  .choices{display:flex; flex-wrap:wrap; gap:10px}
+  .choice input{position:absolute; opacity:0; pointer-events:none}
+  .choice span{
+    display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:999px; cursor:pointer;
+    border:1.5px solid rgba(255,255,255,.22); font-weight:600; font-size:15px; color:#fff; transition:.15s;
+  }
+  .choice span:hover{border-color:var(--sky)}
+  .choice input:checked + span{background:var(--blue); border-color:var(--blue); box-shadow:0 6px 20px rgba(3,97,233,.4)}
+  .choice input:focus-visible + span{outline:2px solid var(--sky); outline-offset:3px}
+
+  .ratings{display:grid; gap:14px}
+  .rate{display:grid; grid-template-columns:170px 1fr auto; align-items:center; gap:14px; padding:12px 0; border-top:1px solid var(--line)}
+  .rate:first-child{border-top:0; padding-top:0}
+  .rate .label{font-weight:600; font-size:15px}
+  .stars{display:flex; gap:6px}
+  .stars button{
+    background:none; border:0; padding:2px; cursor:pointer; line-height:0; border-radius:6px;
+  }
+  .stars button:focus-visible{outline:2px solid var(--sky); outline-offset:2px}
+  .stars svg{width:30px; height:30px}
+  .stars path{fill:transparent; stroke:rgba(255,255,255,.45); stroke-width:1.6; transition:.12s}
+  .stars button.on path{fill:url(#starGrad); stroke:transparent}
+  .rate .val{font-size:13px; color:var(--muted); min-width:84px; text-align:right}
+
+  textarea{
+    width:100%; min-height:120px; resize:vertical; border-radius:12px; padding:14px 16px;
+    background:rgba(0,0,0,.18); border:1.5px solid rgba(255,255,255,.18); color:#fff;
+    font:500 15px/1.55 Montserrat,Arial,sans-serif;
+  }
+  textarea:focus{outline:none; border-color:var(--sky)}
+  textarea::placeholder{color:#7F91AD}
+
+  .drop{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center;
+    border:1.5px dashed rgba(255,255,255,.3); border-radius:14px; padding:22px; cursor:pointer; transition:.15s;
+  }
+  .drop:hover,.drop.over{border-color:var(--sky); background:rgba(41,157,243,.08)}
+  .drop strong{font-size:15px}
+  .drop small{color:var(--muted); font-size:13px}
+  .thumbs{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .thumb{position:relative; width:84px; height:84px; border-radius:10px; overflow:hidden; border:1px solid var(--line)}
+  .thumb img{width:100%; height:100%; object-fit:cover}
+  .thumb button{
+    position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:50%; border:0; cursor:pointer;
+    background:rgba(14,31,58,.85); color:#fff; font-size:14px; line-height:22px; padding:0;
+  }
+  .note{font-size:13px; color:var(--muted); margin:12px 0 0}
+  .note a{color:var(--sky); font-weight:700}
+
+  .actions{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:6px}
+  .btn{
+    border:0; cursor:pointer; border-radius:999px; padding:16px 34px; font:700 16px Montserrat,Arial,sans-serif;
+    color:#fff; background:var(--blue); box-shadow:0 10px 30px rgba(3,97,233,.45); transition:.15s;
+  }
+  .btn:hover{transform:translateY(-1px); background:#1470F2}
+  .btn[disabled]{opacity:.6; cursor:wait; transform:none}
+  .err{color:#FF8FA9; font-weight:600; font-size:14px; margin:0}
+  .anon{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)}
+
+  .thanks{display:none; text-align:center; padding:56px 24px}
+  .thanks h2{font-family:"Playfair Display",Georgia,serif; font-size:40px; margin:10px 0 12px; color:#fff}
+  .thanks p{color:var(--muted); font-size:16px; line-height:1.6; margin:0 auto 8px; max-width:520px}
+  .big{font-size:56px}
+  footer{text-align:center; color:var(--muted); font-size:14px; margin-top:40px}
+
+  @media (max-width:760px){
+    .wrap{padding:36px 16px 64px}
+    header{grid-template-columns:1fr; gap:8px}
+    .tree{width:130px; order:-1}
+    h1{font-size:32px}
+    .rate{grid-template-columns:1fr; gap:6px}
+    .rate .val{text-align:left}
+    .stars svg{width:34px; height:34px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF9B38"/><stop offset="1" stop-color="#FFD27A"/>
+    </linearGradient>
+    <linearGradient id="treeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8155FF"/><stop offset=".35" stop-color="#DA0F54"/><stop offset=".68" stop-color="#FF9B38"/><stop offset="1" stop-color="#3ED828"/>
+    </linearGradient>
+    <linearGradient id="treeGrad2" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#0361E9"/><stop offset=".5" stop-color="#299DF3"/><stop offset="1" stop-color="#8155FF"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Evento de Natal · Tlantic</p>
+      <h1>Diz-nos o que achaste do nosso Natal.</h1>
+      <p class="lead">Queremos saber o que achaste da prenda, da comida, das dinâmicas e do local.</p>
+      <p class="lead"><strong>As respostas são anónimas.</strong> Só a geografia é obrigatória e demora cerca de 2 minutos.</p>
+    </div>
+    <svg class="tree" viewBox="0 0 220 280" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-width="10">
+        <path d="M110 46 C 92 60, 78 62, 72 70 C 96 80, 128 78, 146 70" stroke="url(#treeGrad2)"/>
+        <path d="M146 70 C 120 92, 84 96, 62 104 C 96 118, 140 116, 162 106" stroke="url(#treeGrad)"/>
+        <path d="M162 106 C 130 132, 82 136, 52 146 C 94 164, 150 160, 176 148" stroke="url(#treeGrad2)"/>
+        <path d="M176 148 C 140 178, 80 182, 42 194 C 92 216, 160 210, 190 196" stroke="url(#treeGrad)"/>
+        <path d="M190 196 C 150 226, 84 232, 34 244 C 92 266, 170 258, 200 244" stroke="url(#treeGrad2)"/>
+      </g>
+      <g transform="translate(110 26)">
+        <path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#fff"/>
+        <circle r="26" fill="#29AFF3" opacity=".18"/>
+      </g>
+    </svg>
+  </header>
+
+  <form id="f" novalidate>
+    <section class="card">
+      <p class="q"><span class="ico">🌍</span> Onde estás? <span class="req">*</span></p>
+      <p class="hint">Escolhe a geografia onde trabalhas.</p>
+      <div class="choices" role="radiogroup" aria-label="Geografia">
+        <label class="choice"><input type="radio" name="geografia" value="Portugal" required><span>🇵🇹 Portugal</span></label>
+        <label class="choice"><input type="radio" name="geografia" value="Brasil"><span>🇧🇷 Brasil</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="q"><span class="ico">⭐</span> Fizeste a estrela?</p>
+      <p class="hint">Se a fizeste, partilha uma foto do resultado mais abaixo.</p>
+      <div class="choices" role="radiogroup" aria-label="Fizeste a estrela">
+        <label class="choice"><input type="radio" name="estrela" value="Sim"><span>Sim</span></label>
+        <label class="choice"><input type="radio" name="estrela" value="Não"><span>Não</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="q"><span class="ico">🎄</span> Como avalias o evento?</p>
+      <p class="hint">De 1 a 5 estrelas. Responde só ao que quiseres.</p>
+      <div class="ratings">
+        <div class="rate" data-key="prenda"><span class="label">🎁 A prenda</span><div class="stars"></div><span class="val">Sem resposta</span></div>
+        <div class="rate" data-key="comida"><span class="label">🍽️ A comida</span><div class="stars"></div><span class="val">Sem resposta</span></div>
+        <div class="rate" data-key="dinamicas"><span class="label">🎲 As dinâmicas</span><div class="stars"></div><span class="val">Sem resposta</span></div>
+        <div class="rate" data-key="local"><span class="label">📍 O local</span><div class="stars"></div><span class="val">Sem resposta</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="q"><span class="ico">💬</span> Queres deixar algum comentário?</p>
+      <p class="hint">O que mais gostaste e o que podemos melhorar para o próximo ano?</p>
+      <textarea name="comentario" maxlength="2000" placeholder="Escreve aqui, se quiseres…"></textarea>
+    </section>
+
+    <section class="card">
+      <p class="q"><span class="ico">📸</span> Partilha as tuas fotos</p>
+      <p class="hint">Tiraste fotos no dia ou fizeste a estrela? Envia-nos as tuas fotos para partilharmos com todos. As fotos também são anónimas.</p>
+      <label class="drop" id="drop">
+        <input id="fotos" type="file" accept="image/*" multiple hidden>
+        <strong>Escolher fotos</strong>
+        <small>Até 5 fotos (JPG, PNG ou HEIC convertido pelo telemóvel)</small>
+      </label>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="note">Tens vídeos? Envia-os para <a href="mailto:t.people@tlantic.com">t.people@tlantic.com</a>.</p>
+    </section>
+
+    <div class="actions">
+      <button class="btn" type="submit" id="send">Enviar a minha resposta</button>
+      <span class="anon">🔒 Não guardamos o teu nome nem o teu e-mail.</span>
+      <p class="err" id="err" role="alert"></p>
+    </div>
+  </form>
+
+  <section class="card thanks" id="thanks" aria-live="polite">
+    <div class="big">🎄</div>
+    <h2>Obrigado!</h2>
+    <p>A tua resposta foi enviada. Vamos usar a tua opinião para preparar um Natal ainda melhor.</p>
+    <p id="fotosOk"></p>
+  </section>
+
+  <footer>🎄 Boas festas, Smarter.</footer>
+</div>
+
+<script>
+  // URL da app Web do Google Apps Script (Implementar > App Web)
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwr4bNLACTnylFI2lcCHwKBy1aC2R6zirezUMSw5MDnl6wH5KzlBfGE9D0ejyG0PJYJfA/exec';
+
+  const LABELS = ['Sem resposta','Não gostei','Podia ser melhor','Razoável','Gostei','Adorei'];
+  const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+  const ratings = {};
+
+  document.querySelectorAll('.rate').forEach(row => {
+    const key = row.dataset.key, box = row.querySelector('.stars'), val = row.querySelector('.val');
+    ratings[key] = 0;
+    for (let i = 1; i <= 5; i++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = STAR; b.setAttribute('aria-label', i + (i === 1 ? ' estrela' : ' estrelas'));
+      b.addEventListener('click', () => { ratings[key] = ratings[key] === i ? 0 : i; paint(); });
+      b.addEventListener('mouseenter', () => paint(i));
+      box.appendChild(b);
+    }
+    box.addEventListener('mouseleave', () => paint());
+    function paint(h) {
+      const v = h || ratings[key];
+      [...box.children].forEach((b, k) => b.classList.toggle('on', k < v));
+      val.textContent = LABELS[v];
+    }
+  });
+
+  // Fotos: reduzidas no navegador antes do envio
+  const files = [];
+  const input = document.getElementById('fotos'), thumbs = document.getElementById('thumbs'), drop = document.getElementById('drop');
+  input.addEventListener('change', () => { addFiles(input.files); input.value = ''; });
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+  async function addFiles(list) {
+    for (const f of list) {
+      if (!f.type.startsWith('image/')) continue;
+      if (files.length >= 5) { showErr('Podes enviar até 5 fotos.'); break; }
+      try { files.push(await shrink(f)); } catch (e) { showErr('Não foi possível ler uma das fotos.'); }
+    }
+    drawThumbs();
+  }
+  function drawThumbs() {
+    thumbs.innerHTML = '';
+    files.forEach((src, i) => {
+      const d = document.createElement('div'); d.className = 'thumb';
+      d.innerHTML = '<img alt="Foto ' + (i + 1) + '"><button type="button" aria-label="Remover foto">×</button>';
+      d.querySelector('img').src = src;
+      d.querySelector('button').onclick = () => { files.splice(i, 1); drawThumbs(); };
+      thumbs.appendChild(d);
+    });
+  }
+  function shrink(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const max = 1600, s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(); };
+      img.src = url;
+    });
+  }
+
+  const err = document.getElementById('err');
+  function showErr(t) { err.textContent = t; }
+
+  document.getElementById('f').addEventListener('submit', async e => {
+    e.preventDefault(); showErr('');
+    const fd = new FormData(e.target);
+    const geografia = fd.get('geografia');
+    if (!geografia) { showErr('Escolhe a tua geografia para enviar.'); document.querySelector('[name=geografia]').focus(); return; }
+    const btn = document.getElementById('send');
+    btn.disabled = true; btn.textContent = files.length ? 'A enviar fotos…' : 'A enviar…';
+    const data = {
+      geografia, estrela: fd.get('estrela') || '',
+      prenda: ratings.prenda, comida: ratings.comida, dinamicas: ratings.dinamicas, local: ratings.local,
+      comentario: (fd.get('comentario') || '').trim(), fotos: files
+    };
+    try {
+      const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'erro');
+      e.target.style.display = 'none';
+      document.getElementById('fotosOk').textContent = files.length ? (files.length === 1 ? 'Recebemos a tua foto. 📸' : 'Recebemos as tuas ' + files.length + ' fotos. 📸') : '';
+      document.getElementById('thanks').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (x) {
+      showErr('Não foi possível enviar. Verifica a ligação e tenta outra vez.');
+      btn.disabled = false; btn.textContent = 'Enviar a minha resposta';
+    }
+  });
+</script>
+</body>
+</html>
